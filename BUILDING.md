@@ -1,0 +1,1 @@
+The GitHub Actions workflow builds the mod with Java 25 and Gradle 9.7.1. Download the generated JAR from the workflow run's Artifacts section.
