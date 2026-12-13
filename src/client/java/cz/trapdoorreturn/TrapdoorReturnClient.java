@@ -6,10 +6,11 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
 
 public final class TrapdoorReturnClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY =
-            KeyMapping.Category.register("key.category.trapdoorreturn.main");
+            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("trapdoorreturn", "main"));
 
     private static final KeyMapping TOGGLE_KEY = KeyMappingHelper.registerKeyMapping(
             new KeyMapping(
