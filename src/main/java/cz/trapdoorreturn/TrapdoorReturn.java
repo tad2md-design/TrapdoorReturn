@@ -34,7 +34,7 @@ public final class TrapdoorReturn implements ModInitializer {
                         overworld.setBlock(TARGET, current.setValue(TrapDoorBlock.OPEN, true), 3);
                         LOGGER.info("Trapdoor at {} opened again.", TARGET);
                     } else {
-                        LOGGER.warn("No trapdoor found at {} when the timer finished.", TARGET);
+                        LOGGER.info("No trapdoor found at {} when the timer finished.", TARGET);
                     }
                 }
                 ticksUntilOpen = -1;
@@ -46,14 +46,14 @@ public final class TrapdoorReturn implements ModInitializer {
     public static void trigger(MinecraftServer server) {
         ServerLevel overworld = server.getLevel(Level.OVERWORLD);
         if (overworld == null) {
-            LOGGER.warn("Overworld is unavailable.");
+            LOGGER.info("Overworld is unavailable.");
             return;
         }
 
         // Loading this chunk lets the integrated server access the target even from another dimension.
         BlockState state = overworld.getChunk(TARGET).getBlockState(TARGET);
         if (!(state.getBlock() instanceof TrapDoorBlock)) {
-            LOGGER.warn("No trapdoor found at {}. Found block: {}", TARGET, state.getBlock());
+            LOGGER.info("No trapdoor found at {}. Found block: {}", TARGET, state.getBlock());
             return;
         }
 
