@@ -26,6 +26,12 @@ public final class TrapdoorReturnClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (TOGGLE_KEY.consumeClick()) {
                 Minecraft minecraft = Minecraft.getInstance();
+
+                // Do not trigger while typing in chat or using another screen.
+                if (minecraft.gui.screen() != null) {
+                    continue;
+                }
+
                 var server = minecraft.getSingleplayerServer();
 
                 if (server == null) {
