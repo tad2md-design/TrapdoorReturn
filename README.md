@@ -1,14 +1,17 @@
 # Trapdoor Return
 
-Fabric mod for Minecraft Java 26.3.
+Fabric client mod for Minecraft Java 26.4.
 
-- Press **H** in a singleplayer world.
-- The mod accesses the Overworld block at **-2187 84 -893** from the integrated server.
-- It closes any trapdoor found there, waits 40 server ticks (about two seconds), then opens it.
-- It does not use commands, cheats, or player reach.
+Press **H** in the game world to close the Overworld trapdoor at **(-2187, 84, -893)** and reopen it after two seconds.
 
-The target chunk is accessed by the integrated server when the key is pressed. This does not guarantee permanent chunk loading after the server unloads it.
+## Important
+- Singleplayer only.
+- It changes the block directly through the integrated server API. It does **not** send a chat command and does **not** write a message to chat.
+- The H shortcut is ignored while chat, inventory, or another screen is open.
+- Remove older `trapdoor-return-*.jar` files from the `mods` folder before installing the new version, so two copies of the same mod are not loaded.
 
-## Build
-
-GitHub Actions builds the JAR on every push. Open the **Actions** tab, select the latest successful **Build Trapdoor Return** run, and download the artifact named **TrapdoorReturn-1.0.0**.
+## Requirements
+- Minecraft Java 26.4
+- Fabric Loader 0.20.1+
+- Java 25+
+- Fabric API for 26.4
