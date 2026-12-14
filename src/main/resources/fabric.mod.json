@@ -6,16 +6,12 @@
   "description": "Press H to close the configured Overworld trapdoor, wait two seconds, and open it again.",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "cz.trapdoorreturn.TrapdoorReturn"
-    ],
-    "client": [
-      "cz.trapdoorreturn.TrapdoorReturnClient"
-    ]
+    "main": ["cz.trapdoorreturn.TrapdoorReturn"],
+    "client": ["cz.trapdoorreturn.TrapdoorReturnClient"]
   },
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": "26.3",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4",
     "java": ">=25",
     "fabric-api": "*"
   }
